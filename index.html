@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>毛小孩の家 - 寵物美容工作室</title>
+  <title>天天治療所 - 語言治療所</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #f6a27e;
-      --primary-dark: #e07a5f;
-      --secondary: #81b29a;
-      --bg: #fdfaf6;
-      --card-bg: #ffffff;
-      --text-main: #3d405b;
-      --text-muted: #6b7082;
-      --border: #f0eae1;
-      --shadow: 0 8px 24px rgba(61, 64, 91, 0.08);
+      --primary: #d9825b;
+      --primary-dark: #b8623d;
+      --secondary: #a68a64;
+      --bg: #faf6f0;
+      --card-bg: #fffdf9;
+      --text-main: #4a3b32;
+      --text-muted: #7a6a5f;
+      --border: #eadfd3;
+      --shadow: 0 8px 24px rgba(74, 59, 50, 0.07);
       --radius: 18px;
     }
 
@@ -44,9 +44,9 @@
 
     /* 頂部 Header & 介紹 */
     header {
-      background: linear-gradient(135deg, #fff5eb 0%, #ffece4 100%);
+      background: linear-gradient(135deg, #f7efe5 0%, #f2e4d5 100%);
       padding: 48px 0 36px;
-      border-bottom: 2px dashed #f3d5c5;
+      border-bottom: 2px dashed #decbb7;
       margin-bottom: 36px;
     }
 
@@ -274,24 +274,24 @@
   <!-- 1. 最上面：店名、介紹、營業時間、預約電話 -->
   <header>
     <div class="container">
-      <div class="shop-title-badge">🐾 寵物美容工作室</div>
-      <h1 class="shop-name">毛小孩の家</h1>
+      <div class="shop-title-badge">🗣️ 語言治療所</div>
+      <h1 class="shop-name">天天治療所</h1>
 
       <div class="intro-text">
-        <p>我們是一間開在住宅區的小型寵物美容工作室，一次只接一隻，不關籠、不趕時間。</p>
-        <p>怕生、年紀大、第一次美容的毛孩，都可以慢慢來。</p>
+        <p>我們是一間位於社區裡的溫暖語言治療所，提供一對一的個別化評估與陪伴。</p>
+        <p>無論是兒童語言發展、構音矯正，或成人溝通與吞嚥訓練，都能在安心放鬆的空間裡慢慢進步。</p>
       </div>
 
       <div class="features-list">
-        <span class="tag">🐶 服務對象：小型犬、中大型犬、貓</span>
-        <span class="tag">✨ 一對一美容</span>
-        <span class="tag">📷 美容過程可拍照回報給飼主</span>
+        <span class="tag">🌱 服務對象：兒童、青少年、成人</span>
+        <span class="tag">✨ 一對一個別化治療</span>
+        <span class="tag">🏡 溫暖木質調安心空間</span>
       </div>
 
       <div class="info-cards">
         <div class="info-card">
           <div class="label">🕒 營業時間</div>
-          <div class="value">週二至週日 10:00–19:00<br><small style="font-weight: normal; color: #888;">(週一公休)</small></div>
+          <div class="value">週二至週六 09:00–18:00<br><small style="font-weight: normal; color: #7a6a5f;">(週日、週一公休)</small></div>
         </div>
 
         <div class="info-card">
@@ -303,58 +303,97 @@
 
         <div class="info-card">
           <div class="label">💬 LINE 預約</div>
-          <div class="value">@maoxiaohai</div>
+          <div class="value">@tiantian_st</div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 2. 中間：價目表和作品照 -->
+    <!-- 小工具區：三個實用小工具按鈕 -->
     <section>
       <div class="section-header">
-        <h2 class="section-title">服務價目與美容作品</h2>
+        <h2 class="section-title">家長實用小工具</h2>
+      </div>
+
+      <div class="info-cards" style="margin-top: 0;">
+        <a href="age.html" class="info-card" style="text-decoration: none; color: inherit; display: block; transition: transform 0.2s;">
+          <div class="label">🧮 算</div>
+          <div class="value" style="color: var(--primary-dark); margin-bottom: 4px;">小孩實足年齡</div>
+          <div style="font-size: 0.9rem; color: var(--text-muted);">輸入生日，快速算出幾歲幾個月又幾天</div>
+        </a>
+
+        <a href="check.html" class="info-card" style="text-decoration: none; color: inherit; display: block; transition: transform 0.2s;">
+          <div class="label">🔍 查</div>
+          <div class="value" style="color: var(--primary-dark); margin-bottom: 4px;">語言發展自我檢查</div>
+          <div style="font-size: 0.9rem; color: var(--text-muted);">依年齡勾選里程碑，看看目前發展狀況</div>
+        </a>
+
+        <a href="report.html" class="info-card" style="text-decoration: none; color: inherit; display: block; transition: transform 0.2s;">
+          <div class="label">📝 說明</div>
+          <div class="value" style="color: var(--primary-dark); margin-bottom: 4px;">語言發展報告生成器</div>
+          <div style="font-size: 0.9rem; color: var(--text-muted);">填寫觀察重點，一鍵整理成好讀的說明</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. 中間：服務項目與治療室特色 -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">服務項目與空間特色</h2>
       </div>
 
       <div class="middle-grid">
-        <!-- 價目表 -->
+        <!-- 服務項目 -->
         <article class="card">
           <div class="card-header">
-            <span>📋</span> 服務價目表
+            <span>📋</span> 服務項目
           </div>
-          <div class="card-body">
-            <img src="price.png" alt="毛小孩の家 服務價目表" loading="lazy">
+          <div class="card-body" style="padding: 24px; text-align: left;">
+            <ul style="list-style: none; display: grid; gap: 12px;">
+              <li><strong>• 兒童語言發展評估與訓練</strong>：詞彙累積、句子表達與理解能力</li>
+              <li><strong>• 構音與語暢調整</strong>：發音清晰度練習、說話節奏引導</li>
+              <li><strong>• 成人溝通與吞嚥復健</strong>：中風後失語症、嗓音保養與吞嚥訓練</li>
+              <li><strong>• 親職溝通諮詢</strong>：提供家長居家引導技巧與互動建議</li>
+            </ul>
           </div>
         </article>
 
-        <!-- 作品照 -->
+        <!-- 空間特色 -->
         <article class="card">
           <div class="card-header">
-            <span>✂️</span> 美容作品照
+            <span>🪵</span> 治療室環境
           </div>
-          <div class="card-body">
-            <img src="photo.png" alt="毛小孩の家 美容作品照" loading="lazy">
+          <div class="card-body" style="padding: 24px; text-align: left;">
+            <ul style="list-style: none; display: grid; gap: 12px;">
+              <li><strong>• 採光柔和的獨立空間</strong>：減少外界干擾，讓孩子與大人都能專心練習</li>
+              <li><strong>• 溫暖木質與米白配色</strong>：像家一樣親切，降低看診與訓練的緊張感</li>
+              <li><strong>• 專屬家長觀察與休息區</strong>：舒適座位與閱讀角，陪伴過程更輕鬆</li>
+              <li><strong>• 預約制一對一服務</strong>：每次保留完整時段，不趕時間</li>
+            </ul>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. 下面：衛教卡（美容後照護） -->
+    <!-- 3. 下面：居家練習小提醒 -->
     <section class="care-section">
       <div class="section-header">
-        <h2 class="section-title">美容後照護</h2>
+        <h2 class="section-title">居家語言練習小提醒</h2>
       </div>
 
       <div class="care-card">
-        <div class="card-body">
-          <img src="care.png" alt="美容後照護衛教卡" loading="lazy">
+        <div class="card-body" style="padding: 24px; text-align: left;">
+          <p style="margin-bottom: 10px;"><strong>1. 每天 10 分鐘親子共讀：</strong>不用急著糾正發音，先陪著一起看圖、聊聊故事內容。</p>
+          <p style="margin-bottom: 10px;"><strong>2. 放慢說話速度：</strong>大人放慢語速、語氣溫柔，孩子更容易聽清楚並模仿。</p>
+          <p><strong>3. 多給予正向鼓勵：</strong>只要願意開口表達，就是很棒的進步！</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 毛小孩の家 寵物美容工作室 · 課堂練習示範頁面</p>
+    <p>© 天天治療所 語言治療所 · 溫暖日系風示範頁面</p>
   </footer>
 
 </body>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小孩實足年齡計算 - 天天治療所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d9825b;
+      --primary-dark: #b8623d;
+      --secondary: #a68a64;
+      --bg: #faf6f0;
+      --card-bg: #fffdf9;
+      --text-main: #4a3b32;
+      --text-muted: #7a6a5f;
+      --border: #eadfd3;
+      --shadow: 0 8px 24px rgba(74, 59, 50, 0.07);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f7efe5 0%, #f2e4d5 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #decbb7;
+      margin-bottom: 32px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .back-link:hover {
+      background: #fff;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+      border: 1px solid #d9cbbd;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input[type="date"]:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #fff;
+      background-color: var(--primary);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      background: #f7efe5;
+      border: 1px solid #decbb7;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-title {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .result-age {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .result-note {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .error-msg {
+      color: #c0392b;
+      font-size: 0.95rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-link">← 回天天治療所首頁</a>
+      <h1>🧮 算：小孩實足年齡</h1>
+      <p class="subtitle">輸入出生日期與評估日期，快速算出幾歲幾個月又幾天</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="birthDate">小孩出生日期</label>
+        <input type="date" id="birthDate">
+      </div>
+
+      <div class="form-group">
+        <label for="targetDate">評估／計算日期（預設為今天）</label>
+        <input type="date" id="targetDate">
+      </div>
+
+      <button class="btn" onclick="calculateAge()">開始計算實足年齡</button>
+      <div id="errorMsg" class="error-msg">請先選擇出生日期，且出生日期不能晚於評估日期喔！</div>
+
+      <div id="resultBox" class="result-box">
+        <div class="result-title">小孩的實足年齡為</div>
+        <div id="resultAge" class="result-age"></div>
+        <div id="resultNote" class="result-note"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 天天治療所 語言治療所 · 溫暖日系風小工具</p>
+  </footer>
+
+  <script>
+    // 預設評估日期為今天
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    document.getElementById('targetDate').value = `${yyyy}-${mm}-${dd}`;
+
+    function calculateAge() {
+      const birthVal = document.getElementById('birthDate').value;
+      const targetVal = document.getElementById('targetDate').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const resultBox = document.getElementById('resultBox');
+
+      if (!birthVal || !targetVal) {
+        errorMsg.classList.add('show');
+        resultBox.classList.remove('show');
+        return;
+      }
+
+      const birth = new Date(birthVal);
+      const target = new Date(targetVal);
+
+      if (birth > target) {
+        errorMsg.classList.add('show');
+        resultBox.classList.remove('show');
+        return;
+      }
+
+      errorMsg.classList.remove('show');
+
+      let years = target.getFullYear() - birth.getFullYear();
+      let months = target.getMonth() - birth.getMonth();
+      let days = target.getDate() - birth.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonth = new Date(target.getFullYear(), target.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const totalMonths = years * 12 + months;
+      document.getElementById('resultAge').textContent = `${years} 歲 ${months} 個月 ${days} 天`;
+      document.getElementById('resultNote').textContent = `（合計約 ${totalMonths} 個月又 ${days} 天）`;
+      resultBox.classList.add('show');
+    }
+  </script>
+</body>
+</html>

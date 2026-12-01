@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語言發展自我檢查 - 天天治療所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d9825b;
+      --primary-dark: #b8623d;
+      --secondary: #a68a64;
+      --bg: #faf6f0;
+      --card-bg: #fffdf9;
+      --text-main: #4a3b32;
+      --text-muted: #7a6a5f;
+      --border: #eadfd3;
+      --shadow: 0 8px 24px rgba(74, 59, 50, 0.07);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f7efe5 0%, #f2e4d5 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #decbb7;
+      margin-bottom: 32px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .back-link:hover { background: #fff; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    label.section-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+      border: 1px solid #d9cbbd;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      outline: none;
+    }
+
+    select:focus { border-color: var(--primary); }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #fff;
+      background-color: var(--primary);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover { background-color: var(--primary-dark); }
+
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      background: #f7efe5;
+      border: 1px solid #decbb7;
+      border-radius: 14px;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-box h3 {
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-link">← 回天天治療所首頁</a>
+      <h1>🔍 查：語言發展自我檢查</h1>
+      <p class="subtitle">選擇孩子的年齡區間，勾選目前已經可以做到的項目</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <label class="section-label" for="ageGroup">1. 請選擇孩子目前的年齡區間</label>
+      <select id="ageGroup" onchange="renderChecklist()">
+        <option value="1-2">1 歲 ～ 2 歲</option>
+        <option value="2-3">2 歲 ～ 3 歲</option>
+        <option value="3-4">3 歲 ～ 4 歲</option>
+        <option value="4-5">4 歲 ～ 5 歲</option>
+        <option value="5-6">5 歲 ～ 6 歲</option>
+      </select>
+
+      <label class="section-label">2. 請勾選孩子目前做得到的項目</label>
+      <div id="checklist" class="checklist"></div>
+
+      <button class="btn" onclick="evaluateCheck()">查看初步檢查結果</button>
+
+      <div id="resultBox" class="result-box">
+        <h3 id="resultHeading"></h3>
+        <p id="resultText"></p>
+        <p class="disclaimer">※ 本檢查僅供家長初步參考，無法取代專業語言治療師的正式評估。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 天天治療所 語言治療所 · 溫暖日系風小工具</p>
+  </footer>
+
+  <script>
+    const milestones = {
+      "1-2": [
+        "能聽懂簡單的日常指令（例如：拿球球、給媽媽）",
+        "會用手指指出想要的東西或感興趣的物品",
+        "能說出至少 10 個以上有意義的單字（如：爸爸、媽媽、吃、車車）",
+        "會模仿大人的聲音或簡單動作"
+      ],
+      "2-3": [
+        "能把兩個詞組合成短句（例如：媽媽抱、喝水水）",
+        "能聽懂兩個步驟的簡單指令（例如：把鞋子拿來放好）",
+        "會問簡單的「這是什麼？」或表達「不要」",
+        "熟悉的大人大概能聽懂孩子一半以上的說話內容"
+      ],
+      "3-4": [
+        "能使用 3～4 個字以上的完整句子表達需求",
+        "會回答「誰、什麼、在哪裡」等簡單問題",
+        "能說出自己的名字或年齡",
+        "陌生人大概能聽懂孩子大部分的說話內容"
+      ],
+      "4-5": [
+        "能簡單描述剛發生的事情或看圖說故事",
+        "會使用「因為、所以、但是」等連接詞",
+        "發音大致清晰，只有少數捲舌音或特定音還在練習中",
+        "能專心聽完一段短故事並回答相關問題"
+      ],
+      "5-6": [
+        "能流利地與大人或同儕對話，句子結構完整",
+        "能清楚表達自己的想法、感受與原因",
+        "絕大多數的語音都能發音清楚",
+        "能理解時間順序（例如：先做什麼、再做什麼）"
+      ]
+    };
+
+    function renderChecklist() {
+      const group = document.getElementById('ageGroup').value;
+      const listEl = document.getElementById('checklist');
+      const items = milestones[group];
+      listEl.innerHTML = items.map((item, idx) => `
+        <label class="check-item">
+          <input type="checkbox" name="milestone" value="${idx}">
+          <span>${item}</span>
+        </label>
+      `).join('');
+      document.getElementById('resultBox').classList.remove('show');
+    }
+
+    function evaluateCheck() {
+      const total = document.querySelectorAll('input[name="milestone"]').length;
+      const checked = document.querySelectorAll('input[name="milestone"]:checked').length;
+      const heading = document.getElementById('resultHeading');
+      const text = document.getElementById('resultText');
+
+      if (checked === total) {
+        heading.textContent = `已完成 ${checked} / ${total} 項：發展狀況良好！`;
+        text.textContent = "孩子目前的語言理解與表達能力符合這個年齡階段的常見表現，請繼續透過親子共讀與日常對話陪伴成長喔！";
+      } else if (checked >= Math.ceil(total / 2)) {
+        heading.textContent = `已完成 ${checked} / ${total} 項：可多加觀察與引導`;
+        text.textContent = "孩子已具備部分能力，未勾選的項目可以透過放慢語速、多描述生活情境來引導。如果過一陣子仍覺得擔心，歡迎預約語言治療師諮詢。";
+      } else {
+        heading.textContent = `已完成 ${checked} / ${total} 項：建議預約專業諮詢`;
+        text.textContent = "孩子在這個階段的語言表現可能稍微需要多一點支持，建議預約天天治療所進行一對一語言評估，讓治療師陪您一起了解孩子的狀況。";
+      }
+
+      document.getElementById('resultBox').classList.add('show');
+    }
+
+    renderChecklist();
+  </script>
+</body>
+</html>

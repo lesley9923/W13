@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語言發展報告生成器 - 天天治療所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d9825b;
+      --primary-dark: #b8623d;
+      --secondary: #a68a64;
+      --bg: #faf6f0;
+      --card-bg: #fffdf9;
+      --text-main: #4a3b32;
+      --text-muted: #7a6a5f;
+      --border: #eadfd3;
+      --shadow: 0 8px 24px rgba(74, 59, 50, 0.07);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f7efe5 0%, #f2e4d5 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #decbb7;
+      margin-bottom: 32px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .back-link:hover { background: #fff; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+      border: 1px solid #d9cbbd;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #fff;
+      background-color: var(--primary);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover { background-color: var(--primary-dark); }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      margin-top: 12px;
+    }
+
+    .btn-secondary:hover { background-color: #8c7352; }
+
+    .report-box {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      background: #f7efe5;
+      border: 1px solid #decbb7;
+      border-radius: 14px;
+    }
+
+    .report-box.show { display: block; }
+
+    .report-content {
+      white-space: pre-wrap;
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .copy-msg {
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 8px;
+      text-align: center;
+      display: none;
+    }
+
+    .copy-msg.show { display: block; }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-link">← 回天天治療所首頁</a>
+      <h1>📝 說明：語言發展報告生成器</h1>
+      <p class="subtitle">填寫孩子的基本觀察，快速整理成一份好讀的語言發展說明</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="childName">孩子小名／稱呼</label>
+        <input type="text" id="childName" placeholder="例如：小宇">
+      </div>
+
+      <div class="form-group">
+        <label for="childAge">實足年齡</label>
+        <input type="text" id="childAge" placeholder="例如：3 歲 2 個月">
+      </div>
+
+      <div class="form-group">
+        <label for="comprehension">語言理解表現</label>
+        <select id="comprehension">
+          <option value="能聽懂日常指令與簡單問句">能聽懂日常指令與簡單問句</option>
+          <option value="需要搭配手勢或重複提醒才比較能理解">需要搭配手勢或重複提醒才比較能理解</option>
+          <option value="對較長的句子或複雜指令還在練習中">對較長的句子或複雜指令還在練習中</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="expression">口語表達表現</label>
+        <select id="expression">
+          <option value="能用完整句子表達需求與想法">能用完整句子表達需求與想法</option>
+          <option value="主要以單字或 2～3 個字的短句溝通">主要以單字或 2～3 個字的短句溝通</option>
+          <option value="較常使用動作、眼神或聲音表達，口語詞彙較少">較常使用動作、眼神或聲音表達，口語詞彙較少</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">家長補充觀察（選填）</label>
+        <textarea id="notes" placeholder="例如：喜歡看繪本、在陌生環境比較害羞、某些發音比較不清楚..."></textarea>
+      </div>
+
+      <button class="btn" onclick="generateReport()">生成語言發展說明報告</button>
+
+      <div id="reportBox" class="report-box">
+        <div id="reportContent" class="report-content"></div>
+        <button class="btn btn-secondary" onclick="copyReport()">複製報告內容</button>
+        <div id="copyMsg" class="copy-msg">已複製到剪貼簿！</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 天天治療所 語言治療所 · 溫暖日系風小工具</p>
+  </footer>
+
+  <script>
+    function generateReport() {
+      const name = document.getElementById('childName').value.trim() || '寶貝';
+      const age = document.getElementById('childAge').value.trim() || '未填寫年齡';
+      const comp = document.getElementById('comprehension').value;
+      const expr = document.getElementById('expression').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const today = new Date().toLocaleDateString('zh-TW');
+      let text = `【天天治療所｜語言發展觀察摘要】\n`;
+      text += `整理日期：${today}\n`;
+      text += `孩子稱呼：${name}（實足年齡：${age}）\n\n`;
+      text += `1. 語言理解：${comp}。\n`;
+      text += `2. 口語表達：${expr}。\n`;
+      if (notes) {
+        text += `3. 補充觀察：${notes}\n`;
+      }
+      text += `\n💡 溫暖建議：\n`;
+      text += `每天保留 10～15 分鐘的親子共讀或專心對話時間，放慢語速並多給予正向鼓勵。如需進一步了解或安排一對一評估，歡迎預約天天治療所！`;
+
+      document.getElementById('reportContent').textContent = text;
+      document.getElementById('reportBox').classList.add('show');
+      document.getElementById('copyMsg').classList.remove('show');
+    }
+
+    function copyReport() {
+      const content = document.getElementById('reportContent').textContent;
+      navigator.clipboard.writeText(content).then(() => {
+        document.getElementById('copyMsg').classList.add('show');
+      });
+    }
+  </script>
+</body>
+</html>
